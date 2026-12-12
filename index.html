@@ -1272,13 +1272,13 @@
     }
 
     /* Scroll Reveal */
-    .reveal {
+    .js-anim .reveal {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.visible {
+    .js-anim .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -1938,6 +1938,7 @@
       progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
     }, { passive: true });
 
+    document.documentElement.classList.add('js-anim');
     const revealObs = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -2098,9 +2099,9 @@
         p5_t: 'HALT-4 Regional Surveillance in LTCFs',
         p5_d: 'Monitored 2,487 residents across 33 long-term care facilities using the standardized ECDC protocol, co-authored the Piedmont regional report, and presented HALT3 vs HALT4 as first author at the 58th SItI National Congress.',
         p6_t: 'Ospivax & SALTO — Health Without Borders',
-        p6_d: 'Co-management of the vaccination clinic for vulnerable patients (Regina Margherita & Molinette Hospitals) and health literacy sessions for migrant populations at Turin's Intercultural Center.',
+        p6_d: 'Co-management of the vaccination clinic for vulnerable patients (Regina Margherita & Molinette Hospitals) and health literacy sessions for migrant populations at Turin\'s Intercultural Center.',
         p7_t: 'Igiene_UniTO & Social Media Addiction Study',
-        p7_d: 'Graphic design and video editing lead for the Residency School's official science communication channels, and supervisor for data collection app and graphical assets in a university mental health study.',
+        p7_d: 'Graphic design and video editing lead for the Residency School\'s official science communication channels, and supervisor for data collection app and graphical assets in a university mental health study.',
         exp_eye: '// 03. CLINICAL CAREER & EDUCATION', exp_title: 'Field Experience & Academic Background',
         live_badge: 'CURRENT', live_badge2: 'CURRENT',
         e1_date: 'Nov 2024 – Present', e1_role: 'Medical Resident in Hygiene and Preventive Medicine',
