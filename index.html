@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lorenzo Ramondetti, MD — Digital Health &amp; Public Health</title>
+  <meta name="description" content="Lorenzo Ramondetti, MD — Medico Specializzando in Igiene e Medicina Preventiva (Università degli Studi di Torino). AI, LLMs, Digital Health & Gamification." />
+  <meta property="og:title" content="Lorenzo Ramondetti, MD — Innovating Public Health through Technology" />
+  <meta property="og:description" content="Medico Specializzando in Igiene e Medicina Preventiva · Università degli Studi di Torino · AI &amp; Digital Health." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lorenzoramondetti.github.io/" />
+  <meta name="theme-color" content="#050814" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #040712;
+      --bg-surface: rgba(13, 19, 38, 0.62);
+      --bg-surface-strong: rgba(15, 23, 46, 0.84);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(0, 240, 255, 0.35);
+      --cyan: #00f0ff;
+      --emerald: #00ffa3;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--violet));
+      box-shadow: 0 0 14px var(--cyan);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Interactive Canvas & Aurora Background */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 20%, #000 35%, transparent 100%);
+    }
+
+    .aurora {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      z-index: -1;
+      pointer-events: none;
+      animation: floatAurora 16s ease-in-out infinite alternate;
+    }
+    .aurora-1 {
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, var(--cyan), transparent 70%);
+      top: -140px; left: -120px;
+    }
+    .aurora-2 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, var(--violet), transparent 70%);
+      top: 25%; right: -160px;
+      animation-delay: -5s;
+    }
+    .aurora-3 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, var(--emerald), transparent 70%);
+      bottom: -120px; left: 25%;
+      opacity: 0.18;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 25px) scale(1.08); }
+      100% { transform: translate(-25px, 45px) scale(0.95); }
+    }
+
+    /* Floating Navbar */
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 980px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(8, 13, 28, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .lang-toggle span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .lang-toggle span.active {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #030712;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    }
+
+    .nav-vcf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-vcf:hover {
+      background: var(--cyan);
+      color: #030712;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    }
+
+    /* Main Container */
+    main {
+      width: min(92%, 1080px);
+      margin: 0 auto;
+      padding-top: 108px;
+      padding-bottom: 90px;
+    }
+
+    section {
+      margin-bottom: 92px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 28px 0 12px;
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(0, 255, 163, 0.08);
+      border: 1px solid rgba(0, 255, 163, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 28px;
+      box-shadow: 0 0 25px rgba(0, 255, 163, 0.12);
+    }
+
+    /* Holographic Rotating Avatar Ring */
+    .avatar-stage {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 26px;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, var(--cyan), var(--emerald), var(--violet), var(--pink), var(--cyan));
+      animation: spinRing 6s linear infinite;
+      box-shadow: 0 0 42px rgba(0, 240, 255, 0.32), 0 0 70px rgba(139, 92, 246, 0.22);
+    }
+
+    .avatar-ring::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--bg-base);
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-img {
+      position: relative;
+      z-index: 2;
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg-base);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .avatar-stage:hover .avatar-img {
+      transform: scale(1.04);
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 4px;
+      right: -4px;
+      z-index: 3;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(5, 8, 20, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6.2vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      background: linear-gradient(120deg, #ffffff 20%, #bae6fd 52%, #a78bfa 82%, #5eead4 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s linear infinite;
+      margin-bottom: 12px;
+      position: relative;
+      cursor: default;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .typewriter-wrap {
+      min-height: 28px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.82rem, 1.8vw, 0.98rem);
+      color: var(--cyan);
+      margin-bottom: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--emerald);
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Mega CTA Button */
+    .cta-primary-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .btn-mega {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 18px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      color: #030712;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--emerald) 100%);
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.35), 0 12px 30px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-mega::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-22deg);
+      animation: shineSweep 3.4s ease-in-out infinite;
+    }
+
+    @keyframes shineSweep {
+      0%, 60% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .btn-mega:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 46px rgba(0, 255, 163, 0.55), 0 16px 38px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-mega:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 26px;
+      border-radius: 18px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: rgba(15, 23, 46, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(14px);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+    }
+
+    /* Quick Action Dock */
+    .action-dock {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 680px;
+    }
+
+    .dock-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+
+    .dock-chip:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      color: var(--cyan);
+      transform: translateY(-2px);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .dock-chip svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 44px;
+      width: 100%;
+    }
+
+    .stat-card {
+      padding: 22px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 240, 255, 0.35);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Glass Spotlight Card */
+    .glass-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(0, 240, 255, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* About Bento */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .about-text p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-text strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .terminal-card {
+      background: rgba(6, 10, 24, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .term-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .term-dots span:nth-child(1) { background: #ff5f56; }
+    .term-dots span:nth-child(2) { background: #ffbd2e; }
+    .term-dots span:nth-child(3) { background: #27c93f; }
+
+    .terminal-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .t-key { color: #7dd3fc; }
+    .t-str { color: #6ee7b7; }
+    .t-num { color: #c4b5fd; }
+    .t-punc { color: #64748b; }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(0, 240, 255, 0.4);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(139, 92, 246, 0.25));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+    }
+
+    /* Projects Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transform-style: preserve-3d;
+    }
+
+    .project-card.wide {
+      grid-column: span 7;
+    }
+
+    .project-card.side {
+      grid-column: span 5;
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      color: var(--cyan);
+    }
+
+    .badge-emerald {
+      background: rgba(0, 255, 163, 0.12);
+      border: 1px solid rgba(0, 255, 163, 0.32);
+      color: var(--emerald);
+    }
+
+    .badge-violet {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.36);
+      color: #c4b5fd;
+    }
+
+    .badge-pink {
+      background: rgba(236, 72, 153, 0.14);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      color: #f9a8d4;
+    }
+
+    .project-year {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .project-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    /* SoapQuest Special Accent */
+    .soapquest-card {
+      background: linear-gradient(145deg, rgba(14, 28, 58, 0.78), rgba(14, 165, 233, 0.14));
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    /* Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--violet), rgba(148, 163, 184, 0.15));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -27px;
+      top: 26px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 2.5px solid var(--violet);
+      z-index: 2;
+    }
+
+    .timeline-dot.live {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      box-shadow: 0 0 14px var(--emerald);
+    }
+
+    .timeline-card {
+      padding: 22px 24px;
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+    }
+
+    .timeline-role {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .timeline-org {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      margin-bottom: 10px;
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Education & Certs Stack */
+    .edu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .edu-card {
+      padding: 20px 22px;
+    }
+
+    .edu-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .edu-sub {
+      font-size: 0.84rem;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
+    }
+
+    .edu-note {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Publications */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px 26px;
+    }
+
+    .pub-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pub-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.38;
+    }
+
+    .pub-authors {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .pub-authors strong {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .pub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pub-btn:hover {
+      background: var(--cyan);
+      color: #030712;
+    }
+
+    .pub-btn.ghost {
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .pub-btn.ghost:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: rgba(0, 255, 163, 0.08);
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-group h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-pill {
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: all 0.22s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    /* Language Bars */
+    .lang-row {
+      margin-top: 14px;
+    }
+
+    .lang-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .lang-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .lang-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 42px 0 36px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+
+    .footer-cta {
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 16px 0;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Modal QR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 18, 0.82);
+      backdrop-filter: blur(14px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      width: min(100%, 380px);
+      background: rgba(11, 17, 36, 0.96);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 26px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 240, 255, 0.18);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .qr-frame {
+      background: #fff;
+      padding: 16px;
+      border-radius: 20px;
+      display: inline-block;
+      margin: 18px 0 14px;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.28);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 200px;
+      height: 200px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(6, 14, 30, 0.95);
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 22px rgba(0, 255, 163, 0.25);
+      z-index: 3000;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .about-grid, .timeline-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card, .project-card.wide, .project-card.side { grid-column: span 12; }
+    }
+
+    @media (max-width: 540px) {
+      main { padding-top: 94px; }
+      .navbar { padding: 8px 14px; }
+      .btn-mega, .btn-secondary { width: 100%; }
+      .glass-card { padding: 22px 18px; }
+      .stat-value { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <canvas id="neural-canvas"></canvas>
+  <div class="bg-grid"></div>
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span>LR<span style="color:var(--cyan);">//</span>MD</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="#about" data-i18n="nav_about">Profilo</a>
+      <a href="#projects" data-i18n="nav_projects">Progetti</a>
+      <a href="#experience" data-i18n="nav_exp">Percorso</a>
+      <a href="#publications" data-i18n="nav_pub">Pubblicazioni</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button class="lang-toggle" id="langBtn" aria-label="Cambia lingua">
+        <span data-lang="it" class="active">IT</span>
+        <span data-lang="en">EN</span>
+      </button>
+      <a href="lorenzo-ramondetti.vcf" download="lorenzo-ramondetti.vcf" class="nav-vcf" data-i18n="nav_save">
+        + vCard
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO / DIGITAL BUSINESS CARD -->
+    <section class="hero">
+      <div class="status-pill">
+        <span class="brand-dot" style="width:7px;height:7px;"></span>
+        <span data-i18n="hero_status">TORINO, ITALIA · UNIVERSITÀ DEGLI STUDI DI TORINO</span>
+      </div>
+
+      <div class="avatar-stage">
+        <div class="avatar-ring"></div>
+        <img src="data:image/jpeg;base64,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" alt="Lorenzo Ramondetti, MD" class="avatar-img" />
+        <span class="avatar-badge">MD · UniTO</span>
+      </div>
+
+      <h1 class="hero-name">Lorenzo Ramondetti</h1>
+      <p class="hero-tagline">Innovating Public Health through Technology</p>
+
+      <div class="typewriter-wrap">
+        <span id="typewriter"></span><span class="cursor"></span>
+      </div>
+
+      <div class="cta-primary-wrap">
+        <a href="lorenzo-ramondetti.vcf" download="lorenzo-ramondetti.vcf" class="btn-mega" id="saveVcfBtn">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span data-i18n="cta_save">Salva Contatto in Rubrica</span>
+        </a>
+        <a href="https://www.linkedin.com/in/lorenzoramondetti" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <!-- Quick Contact Action Dock -->
+      <div class="action-dock">
+        <a href="tel:+393467839155" class="dock-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-i18n="dock_call">Chiama</span>
+        </a>
+        <a href="https://wa.me/393467839155" target="_blank" rel="noopener noreferrer" class="dock-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <button class="dock-chip" onclick="copyText('lorenzo.ramondetti@unito.it', 'Email UniTO copiata!')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>unito.it</span>
+        </button>
+        <button class="dock-chip" onclick="copyText('lorenzo.ramondetti@gmail.com', 'Email personale copiata!')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Gmail</span>
+        </button>
+        <a href="https://github.com/lorenzoramondetti" target="_blank" rel="noopener noreferrer" class="dock-chip">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="dock-chip" id="openQrBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+          <span>QR Card</span>
+        </button>
+      </div>
+
+      <!-- KPI Counters -->
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <div class="stat-value" data-count="5" data-suffix="+">0</div>
+          <div class="stat-label" data-i18n="stat_1">Anni di Esperienza Clinica &amp; Territoriale</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" data-count="2" data-suffix="">0</div>
+          <div class="stat-label" data-i18n="stat_2">Pubblicazioni Peer-Reviewed (2026)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" data-count="2487" data-suffix="">0</div>
+          <div class="stat-label" data-i18n="stat_3">Residenti Monitorati (HALT-4 Piemonte)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">ECDC</div>
+          <div class="stat-label" data-i18n="stat_4">Progetti Europei AI, LLMs &amp; Sorveglianza HAI</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / VISION -->
+    <section id="about" class="reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="about_eye">// 01. PROFILO &amp; VISIONE</span>
+        <h2 class="section-title" data-i18n="about_title">Medicina, AI e Cultura Digitale</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-card about-text spotlight">
+          <p data-i18n="about_p1">
+            <strong>Medico chirurgo</strong> con background in <strong>Anestesia e Rianimazione</strong>, attualmente specializzando in <strong>Igiene e Medicina Preventiva</strong> presso l'Università degli Studi di Torino. La mia attività di ricerca si focalizza sull'integrazione delle tecnologie emergenti nella Sanità Pubblica, con particolare attenzione all'uso dei <strong>Large Language Models (LLMs)</strong> per la sorveglianza epidemiologica e allo sviluppo di strumenti di <strong>gamification</strong> per la prevenzione clinica.
+          </p>
+          <p data-i18n="about_p2">
+            Credo fermamente che la trasformazione digitale dei sistemi sanitari richieda non solo nuove tecnologie, ma una forza lavoro preparata e consapevole. Coniugo esperienza clinica, <strong>protocol design &amp; GDPR compliance</strong>, coding e produzione multimediale per rendere accessibile e innovativa la prevenzione sanitaria.
+          </p>
+        </div>
+
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span>lorenzo_profile.json</span>
+          </div>
+          <pre class="terminal-body"><code><span class="t-punc">{</span>
+  <span class="t-key">"name"</span>: <span class="t-str">"Lorenzo Ramondetti, MD"</span>,
+  <span class="t-key">"role"</span>: <span class="t-str">"Resident · Public Health"</span>,
+  <span class="t-key">"affiliation"</span>: <span class="t-str">"University of Turin"</span>,
+  <span class="t-key">"background"</span>: <span class="t-str">"Anaesthesia &amp; ICU (3 yrs)"</span>,
+  <span class="t-key">"focus"</span>: <span class="t-punc">[</span>
+    <span class="t-str">"LLMs for HAI Surveillance"</span>,
+    <span class="t-str">"ML Emergency Dept Flows"</span>,
+    <span class="t-str">"GDPR &amp; Clinical Risk"</span>,
+    <span class="t-str">"Gamification &amp; Serious Games"</span>
+  <span class="t-punc">]</span>,
+  <span class="t-key">"location"</span>: <span class="t-str">"Turin, Italy"</span>,
+  <span class="t-key">"open_to"</span>: <span class="t-str">"Research &amp; Digital Health"</span>
+<span class="t-punc">}</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH & FEATURED PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="proj_eye">// 02. RICERCA &amp; PROGETTI IN PRIMO PIANO</span>
+        <h2 class="section-title" data-i18n="proj_title">Dall'Epidemiologia agli LLM &amp; Serious Games</h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" data-i18n="flt_all">Tutti</button>
+        <button class="filter-btn" data-filter="ai" data-i18n="flt_ai">AI &amp; Data Science</button>
+        <button class="filter-btn" data-filter="media" data-i18n="flt_media">Gamification &amp; Media</button>
+        <button class="filter-btn" data-filter="public" data-i18n="flt_pub">Sanità Pubblica</button>
+      </div>
+
+      <div class="bento-grid">
+        <!-- ECDC LLMs -->
+        <article class="glass-card project-card wide spotlight tilt" data-cat="ai public">
+          <div>
+            <div class="project-top">
+              <span class="badge badge-cyan">ECDC · INTERNATIONAL</span>
+              <span class="project-year">2024 – Presente</span>
+            </div>
+            <h3 data-i18n="p1_t">LLMs per la Sorveglianza Automatica delle HAI</h3>
+            <p data-i18n="p1_d">Valutazione di Large Language Models per il matching automatico delle definizioni di caso ECDC per le infezioni correlate all'assistenza. Redazione del protocollo di ricerca, Data Protection Impact Assessment (DPIA) e atomizzazione delle definizioni HA-BSI.</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">LLMs</span>
+            <span class="tag">ECDC</span>
+            <span class="tag">DPIA / GDPR</span>
+            <span class="tag">HA-BSI</span>
+          </div>
+        </article>
+
+        <!-- SoapQuest -->
+        <article class="glass-card project-card side soapquest-card spotlight tilt" data-cat="media public">
+          <div>
+            <div class="project-top">
+              <span class="badge badge-emerald">GAMIFICATION · GISIO</span>
+              <span class="project-year">2024</span>
+            </div>
+            <h3 data-i18n="p2_t">SoapQuest — Serious Game per l'Igiene delle Mani</h3>
+            <p data-i18n="p2_d">Coordinatore del gruppo di lavoro per la GISIO Creative Challenge ("Save lives: clean your hands"). Ideazione e sviluppo del serious game (concept, logica, asset), produzione del video musicale e contenuti social.</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Serious Game</span>
+            <span class="tag">Hand Hygiene</span>
+            <span class="tag">Music Video</span>
+          </div>
+        </article>
+
+        <!-- ML ED Flows -->
+        <article class="glass-card project-card spotlight tilt" data-cat="ai">
+          <div>
+            <div class="project-top">
+              <span class="badge badge-violet">PRINCIPAL INVESTIGATOR</span>
+              <span class="project-year">2024 – Presente</span>
+            </div>
+            <h3 data-i18n="p3_t">Machine Learning per i Flussi in Pronto Soccorso</h3>
+            <p data-i18n="p3_d">Principal Investigator per il disegno del protocollo in collaborazione con il Dipartimento di Informatica (UniTO) per sviluppare modelli predittivi contro l'overcrowding in Pronto Soccorso. Tutor di tesi per studenti di Medicina.</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">ED Overcrowding</span>
+            <span class="tag">UniTO CS</span>
+          </div>
+        </article>
+
+        <!-- CRAB Italy-France -->
+        <article class="glass-card project-card spotlight tilt" data-cat="public">
+          <div>
+            <div class="project-top">
+              <span class="badge badge-cyan">CROSS-BORDER · IT / FR</span>
+              <span class="project-year">2023 – Presente</span>
+            </div>
+            <h3 data-i18n="p4_t">Controllo di Acinetobacter baumannii (CRAB) in ICU</h3>
+            <p data-i18n="p4_d">Confronto internazionale delle strategie di prevenzione, infection control e antimicrobial stewardship tra le terapie intensive di Piemonte e Francia, pubblicato sul Journal of Hospital Infection (2026).</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">ICU Infection Control</span>
+            <span class="tag">AMR</span>
+            <span class="tag">JHI 2026</span>
+          </div>
+        </article>
+
+        <!-- HALT-4 -->
+        <article class="glass-card project-card spotlight tilt" data-cat="public">
+          <div>
+            <div class="project-top">
+              <span class="badge badge-violet">REGIONAL · ECDC PROTOCOL</span>
+              <span class="project-year">2022 – 2025</span>
+            </div>
+            <h3 data-i18n="p5_t">Sorveglianza HALT-4 nelle RSA del Piemonte</h3>
+            <p data-i18n="p5_d">Monitoraggio di 2.487 residenti in 33 strutture residenziali con protocollo standardizzato ECDC, stesura del report regionale e presentazione dell'analisi comparativa HALT3 vs HALT4 come primo autore al 58° Congresso SItI.</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">2.487 Residenti</span>
+            <span class="tag">33 Strutture</span>
+            <span class="tag">Poster SItI</span>
+          </div>
+        </article>
+
+        <!-- Ospivax & SALTO -->
+        <article class="glass-card project-card spotlight tilt" data-cat="public">
+          <div>
+            <div class="project-top">
+              <span class="badge badge-emerald">CLINICA &amp; EQUITÀ</span>
+              <span class="project-year">2024 – Presente</span>
+            </div>
+            <h3 data-i18n="p6_t">Ospivax &amp; SALTO — Salute Senza Confini</h3>
+            <p data-i18n="p6_d">Co-gestione dell'ambulatorio vaccinale per pazienti fragili (Ospedali Regina Margherita e Molinette) e creazione di materiali ed eventi di health literacy per popolazioni migranti presso il Centro Interculturale di Torino.</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Vaccinazioni Fragili</span>
+            <span class="tag">Health Literacy</span>
+            <span class="tag">Torino</span>
+          </div>
+        </article>
+
+        <!-- Igiene_UniTO & Social Media -->
+        <article class="glass-card project-card wide spotlight tilt" data-cat="media ai" style="grid-column: span 12;">
+          <div>
+            <div class="project-top">
+              <span class="badge badge-pink">DIVULGAZIONE &amp; DIGITAL WELLBEING</span>
+              <span class="project-year">2024 – Presente</span>
+            </div>
+            <h3 data-i18n="p7_t">Igiene_UniTO &amp; Studio Social Media Addiction</h3>
+            <p data-i18n="p7_d">Referente grafica e video editing per i canali ufficiali della Scuola di Specializzazione (Igiene_UniTO) e co-supervisore dello sviluppo dell'app di raccolta dati e degli asset grafici per lo studio su Social Media Addiction e salute mentale negli studenti universitari.</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Scientific Storytelling</span>
+            <span class="tag">DaVinci Resolve</span>
+            <span class="tag">Data Collection App</span>
+            <span class="tag">Mental Health</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="exp_eye">// 03. PERCORSO CLINICO &amp; FORMAZIONE</span>
+        <h2 class="section-title" data-i18n="exp_title">Esperienza sul Campo &amp; Background Accademico</h2>
+      </div>
+
+      <div class="timeline-grid">
+        <!-- Experience Timeline -->
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot live"></span>
+            <div class="glass-card timeline-card spotlight">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="e1_date">Nov 2024 – Presente</span>
+                <span class="badge badge-emerald" data-i18n="live_badge">ATTIVO</span>
+              </div>
+              <div class="timeline-role" data-i18n="e1_role">Medico Specializzando in Igiene e Medicina Preventiva</div>
+              <div class="timeline-org">Università degli Studi di Torino · Dip. Scienze della Sanità Pubblica e Pediatriche</div>
+              <p class="timeline-desc" data-i18n="e1_desc">Attività clinica, disegno e implementazione di protocolli di ricerca, analisi dati, sorveglianza epidemiologica e strategie di promozione della salute con forte focus su AI e Digital Health.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot live"></span>
+            <div class="glass-card timeline-card spotlight">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="e2_date">Ott 2021 – Presente</span>
+                <span class="badge badge-emerald" data-i18n="live_badge2">ATTIVO</span>
+              </div>
+              <div class="timeline-role" data-i18n="e2_role">Medico di Continuità Assistenziale</div>
+              <div class="timeline-org">A.S.L. TO4 · Caluso (TO)</div>
+              <p class="timeline-desc" data-i18n="e2_desc">Gestione delle urgenze mediche non differibili e assistenza clinica territoriale in autonomia.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="glass-card timeline-card spotlight">
+              <div class="timeline-meta">
+                <span class="timeline-date">Nov 2021 – Ott 2024</span>
+                <span class="badge badge-violet">3 ANNI</span>
+              </div>
+              <div class="timeline-role" data-i18n="e3_role">Medico Specializzando in Anestesia e Rianimazione</div>
+              <div class="timeline-org">A.O.U. Città della Salute e della Scienza di Torino · UniTO</div>
+              <p class="timeline-desc" data-i18n="e3_desc">Gestione del paziente critico in terapia intensiva, infection control in area critica e procedure di emergenza-urgenza.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications -->
+        <div class="edu-stack">
+          <div class="glass-card edu-card spotlight">
+            <div class="edu-sub">2024 – IN CORSO</div>
+            <h4 data-i18n="ed1_t">Scuola di Specializzazione in Igiene e Medicina Preventiva</h4>
+            <p class="edu-note">Università degli Studi di Torino</p>
+          </div>
+
+          <div class="glass-card edu-card spotlight">
+            <div class="edu-sub">2014 – 2021 · 103/110</div>
+            <h4 data-i18n="ed2_t">Laurea Magistrale in Medicina e Chirurgia (MD)</h4>
+            <p class="edu-note" data-i18n="ed2_n">Università degli Studi di Torino · Tesi sull'efficacia delle campagne vaccinali regionali per il controllo dell'epidemia SARS-CoV-2.</p>
+          </div>
+
+          <div class="glass-card edu-card spotlight">
+            <div class="edu-sub">2014 · 100/100</div>
+            <h4 data-i18n="ed3_t">Diploma in Chimica Analitica</h4>
+            <p class="edu-note">IIS "Gobetti Marchesini-Casale", Torino</p>
+          </div>
+
+          <div class="glass-card edu-card spotlight" style="border-color: rgba(0, 255, 163, 0.25);">
+            <div class="edu-sub" style="color:var(--emerald);">CERTIFICAZIONI CLINICHE</div>
+            <h4>ALS &amp; BLS Provider (2023)</h4>
+            <p class="edu-note">Advanced Life Support &amp; Basic Life Support</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS & CONGRESSES -->
+    <section id="publications" class="reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="pub_eye">// 04. PRODUZIONE SCIENTIFICA</span>
+        <h2 class="section-title" data-i18n="pub_title">Pubblicazioni Peer-Reviewed &amp; Congressi</h2>
+      </div>
+
+      <div class="pub-list">
+        <article class="glass-card pub-card spotlight">
+          <div class="pub-header">
+            <span class="badge badge-cyan">JOURNAL OF HOSPITAL INFECTION · 2026</span>
+            <span class="project-year">Vol. 170, pp. 174–183</span>
+          </div>
+          <h3 class="pub-title">Carbapenem-resistant Acinetobacter baumannii infections in intensive care units: incidence, infection prevention and control, and antimicrobial stewardship practices in the cross-border region between Italy and France, 2019–2022</h3>
+          <p class="pub-authors">Vicentini C., Bussolino R., Kuczewski E., Elias C., Machut A., Bettoni S., Perego M., Bresciano L., <strong>Ramondetti L.</strong>, Friggeri A., Lepape A., Zotti C.M., Finazzi S.</p>
+          <div class="pub-actions">
+            <a href="https://doi.org/10.1016/j.jhin.2026.01.019" target="_blank" rel="noopener noreferrer" class="pub-btn">DOI 10.1016/j.jhin.2026.01.019 ↗</a>
+            <button class="pub-btn ghost" onclick="copyText('Vicentini C, et al. (incl. Ramondetti L). Carbapenem-resistant Acinetobacter baumannii infections in intensive care units (2019-2022). J Hosp Infect. 2026;170:174-183. https://doi.org/10.1016/j.jhin.2026.01.019', 'Citazione copiata!')" data-i18n="copy_cit">Copia citazione</button>
+          </div>
+        </article>
+
+        <article class="glass-card pub-card spotlight">
+          <div class="pub-header">
+            <span class="badge badge-emerald">FRONTIERS IN PUBLIC HEALTH · 2026</span>
+            <span class="project-year">14:1778953</span>
+          </div>
+          <h3 class="pub-title">Mapping digital public health training: are we preparing the European workforce?</h3>
+          <p class="pub-authors">Gorga A., Barbati C., Airapetian M., Briganti G.L., Carnevali E.D., Cervellera F., Granvillano G., Grieco V., Leonforte F., Peretti D., <strong>Ramondetti L.</strong>, Prisciano L., Raso E., Russo P.P., Vella G., Baglivo F., Rizzo C., Odone A.</p>
+          <div class="pub-actions">
+            <a href="https://doi.org/10.3389/fpubh.2026.1778953" target="_blank" rel="noopener noreferrer" class="pub-btn">DOI 10.3389/fpubh.2026.1778953 ↗</a>
+            <button class="pub-btn ghost" onclick="copyText('Gorga A, et al. (incl. Ramondetti L). Mapping digital public health training: are we preparing the European workforce? Front Public Health. 2026;14:1778953. https://doi.org/10.3389/fpubh.2026.1778953', 'Citazione copiata!')" data-i18n="copy_cit2">Copia citazione</button>
+          </div>
+        </article>
+
+        <article class="glass-card pub-card spotlight">
+          <div class="pub-header">
+            <span class="badge badge-violet">58° CONGRESSO NAZIONALE SItI · 2025</span>
+            <span class="project-year">Bologna · First Author Poster</span>
+          </div>
+          <h3 class="pub-title">Surveillance of healthcare-associated infections and antimicrobial use in Piedmontese long-term care facilities: comparison between HALT3 and HALT4</h3>
+          <p class="pub-authors"><strong>Ramondetti L.</strong>, Nunziata V., Bresciano L., Busca L.A.L., Bussolino R., Castagnotto M., Cocchi T., Di Giacomo S., Gastaldo C., Indira Herr Ferrer D., Vicentini C., Zotti C.M.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS & TECH ARSENAL -->
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="sk_eye">// 05. ARSENALE TECNICO &amp; COMPETENZE</span>
+        <h2 class="section-title" data-i18n="sk_title">Competenze Cliniche, Digitali &amp; Creative</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="glass-card skill-group spotlight">
+          <h3><span style="color:var(--cyan);">◆</span> <span data-i18n="sk1_t">Sanità Pubblica</span></h3>
+          <div class="skill-list">
+            <span class="skill-pill">Public Health Surveillance</span>
+            <span class="skill-pill">Digital Health &amp; AI</span>
+            <span class="skill-pill">Clinical Risk Management</span>
+            <span class="skill-pill">Protocol Design</span>
+            <span class="skill-pill">GDPR / DPIA</span>
+            <span class="skill-pill">Team Coordination</span>
+            <span class="skill-pill">Ethical Decision Making</span>
+          </div>
+        </div>
+
+        <div class="glass-card skill-group spotlight">
+          <h3><span style="color:var(--emerald);">◆</span> <span data-i18n="sk2_t">Coding &amp; Data</span></h3>
+          <div class="skill-list">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">HTML · CSS · JS</span>
+            <span class="skill-pill">Vibe-Coding &amp; Prototyping</span>
+            <span class="skill-pill">LLMs &amp; Machine Learning</span>
+            <span class="skill-pill">REDCap</span>
+            <span class="skill-pill">MS Excel</span>
+            <span class="skill-pill">Visual Studio</span>
+          </div>
+        </div>
+
+        <div class="glass-card skill-group spotlight">
+          <h3><span style="color:var(--violet);">◆</span> <span data-i18n="sk3_t">Media &amp; Lingue</span></h3>
+          <div class="skill-list">
+            <span class="skill-pill">DaVinci Resolve</span>
+            <span class="skill-pill">Photoshop &amp; Canva</span>
+            <span class="skill-pill">Gamification</span>
+            <span class="skill-pill">Scientific Storytelling</span>
+          </div>
+          <div class="lang-row">
+            <div class="lang-meta"><span>Italiano</span><span>Madrelingua</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:100%;"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-meta"><span>English</span><span>C1 Read/Listen · B1/B2 Speak</span></div>
+            <div class="lang-bar"><div class="lang-fill" style="width:82%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-cta">
+        <a href="lorenzo-ramondetti.vcf" download="lorenzo-ramondetti.vcf" class="btn-mega" style="padding:14px 28px;font-size:0.95rem;">
+          <span data-i18n="footer_save">Scarica Biglietto da Visita (.vcf)</span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/lorenzoramondetti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/lorenzoramondetti" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:lorenzo.ramondetti@unito.it">lorenzo.ramondetti@unito.it</a>
+        <a href="tel:+393467839155">+39 346 783 9155</a>
+      </div>
+      <p style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-top:10px;">
+        © 2026 Lorenzo Ramondetti, MD · Turin, Italy
+      </p>
+    </footer>
+  </main>
+
+  <!-- QR Share Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="closeQrBtn" aria-label="Chiudi">×</button>
+      <span class="badge badge-cyan" style="margin-bottom:10px;">DIGITAL CARD</span>
+      <h3 id="qrTitle" style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:4px;">Lorenzo Ramondetti, MD</h3>
+      <p style="font-size:0.84rem;color:var(--text-secondary);" data-i18n="qr_sub">Inquadra per aprire il profilo o salvare il contatto</p>
+      <div class="qr-frame">
+        <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=https://lorenzoramondetti.github.io/" alt="QR Code Lorenzo Ramondetti" />
+      </div>
+      <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);margin-bottom:16px;">lorenzoramondetti.github.io</p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button class="pub-btn" onclick="copyText('https://lorenzoramondetti.github.io/', 'Link sito copiato!')" data-i18n="qr_copy">Copia Link</button>
+        <button class="pub-btn ghost" id="nativeShareBtn" data-i18n="qr_share">Condividi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">Copiato!</div>
+
+  <script>
+    /* ========================
+       1. NEURAL PARTICLE CANVAS
+       ======================== */
+    const canvas = document.getElementById('neural-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+    const mouse = { x: null, y: null, radius: 150 };
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(72, Math.floor((width * height) / 18500));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.9,
+        color: Math.random() > 0.5 ? '0, 240, 255' : (Math.random() > 0.5 ? '0, 255, 163' : '139, 92, 246')
+      }));
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+    resizeCanvas();
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        if (mouse.x !== null) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < mouse.radius) {
+            p.x -= dx * 0.008;
+            p.y -= dy * 0.008;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, 0.72)`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 130) * 0.16})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    /* ========================
+       2. SCROLL PROGRESS & REVEAL
+       ======================== */
+    const progressEl = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    function animateCounter(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1200;
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.floor(eased * target);
+        el.textContent = (target >= 1000 ? val.toLocaleString('it-IT') : val) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ========================
+       3. SPOTLIGHT & 3D TILT
+       ======================== */
+    document.querySelectorAll('.spotlight').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+
+        if (card.classList.contains('tilt') && window.innerWidth > 900) {
+          const rx = ((y / rect.height) - 0.5) * -6;
+          const ry = ((x / rect.width) - 0.5) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        if (card.classList.contains('tilt')) {
+          card.style.transform = '';
+        }
+      });
+    });
+
+    /* ========================
+       4. PROJECT FILTERS
+       ======================== */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const cats = card.dataset.cat.split(' ');
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    /* ========================
+       5. TYPEWRITER & BILINGUAL IT/EN
+       ======================== */
+    const phrasesByLang = {
+      it: [
+        'Medico Specializzando in Igiene e Medicina Preventiva',
+        'AI & Large Language Models per la Sanità Pubblica',
+        'Digital Health · Gamification · Vibe-Coding'
+      ],
+      en: [
+        'Medical Resident in Hygiene & Preventive Medicine',
+        'AI & Large Language Models for Public Health Surveillance',
+        'Digital Health · Gamification · Vibe-Coding'
+      ]
+    };
+
+    const i18n = {
+      it: {
+        nav_about: 'Profilo', nav_projects: 'Progetti', nav_exp: 'Percorso', nav_pub: 'Pubblicazioni', nav_skills: 'Skills', nav_save: '+ vCard',
+        hero_status: 'TORINO, ITALIA · UNIVERSITÀ DEGLI STUDI DI TORINO',
+        cta_save: 'Salva Contatto in Rubrica', dock_call: 'Chiama',
+        stat_1: 'Anni di Esperienza Clinica & Territoriale', stat_2: 'Pubblicazioni Peer-Reviewed (2026)',
+        stat_3: 'Residenti Monitorati (HALT-4 Piemonte)', stat_4: 'Progetti Europei AI, LLMs & Sorveglianza HAI',
+        about_eye: '// 01. PROFILO & VISIONE', about_title: 'Medicina, AI e Cultura Digitale',
+        about_p1: '<strong>Medico chirurgo</strong> con background in <strong>Anestesia e Rianimazione</strong>, attualmente specializzando in <strong>Igiene e Medicina Preventiva</strong> presso l\'Università degli Studi di Torino. La mia attività di ricerca si focalizza sull\'integrazione delle tecnologie emergenti nella Sanità Pubblica, con particolare attenzione all\'uso dei <strong>Large Language Models (LLMs)</strong> per la sorveglianza epidemiologica e allo sviluppo di strumenti di <strong>gamification</strong> per la prevenzione clinica.',
+        about_p2: 'Credo fermamente che la trasformazione digitale dei sistemi sanitari richieda non solo nuove tecnologie, ma una forza lavoro preparata e consapevole. Coniugo esperienza clinica, <strong>protocol design &amp; GDPR compliance</strong>, coding e produzione multimediale per rendere accessibile e innovativa la prevenzione sanitaria.',
+        proj_eye: '// 02. RICERCA & PROGETTI IN PRIMO PIANO', proj_title: 'Dall\'Epidemiologia agli LLM & Serious Games',
+        flt_all: 'Tutti', flt_ai: 'AI & Data Science', flt_media: 'Gamification & Media', flt_pub: 'Sanità Pubblica',
+        p1_t: 'LLMs per la Sorveglianza Automatica delle HAI',
+        p1_d: 'Valutazione di Large Language Models per il matching automatico delle definizioni di caso ECDC per le infezioni correlate all\'assistenza. Redazione del protocollo di ricerca, Data Protection Impact Assessment (DPIA) e atomizzazione delle definizioni HA-BSI.',
+        p2_t: 'SoapQuest — Serious Game per l\'Igiene delle Mani',
+        p2_d: 'Coordinatore del gruppo di lavoro per la GISIO Creative Challenge ("Save lives: clean your hands"). Ideazione e sviluppo del serious game (concept, logica, asset), produzione del video musicale e contenuti social.',
+        p3_t: 'Machine Learning per i Flussi in Pronto Soccorso',
+        p3_d: 'Principal Investigator per il disegno del protocollo in collaborazione con il Dipartimento di Informatica (UniTO) per sviluppare modelli predittivi contro l\'overcrowding in Pronto Soccorso. Tutor di tesi per studenti di Medicina.',
+        p4_t: 'Controllo di Acinetobacter baumannii (CRAB) in ICU',
+        p4_d: 'Confronto internazionale delle strategie di prevenzione, infection control e antimicrobial stewardship tra le terapie intensive di Piemonte e Francia, pubblicato sul Journal of Hospital Infection (2026).',
+        p5_t: 'Sorveglianza HALT-4 nelle RSA del Piemonte',
+        p5_d: 'Monitoraggio di 2.487 residenti in 33 strutture residenziali con protocollo standardizzato ECDC, stesura del report regionale e presentazione dell\'analisi comparativa HALT3 vs HALT4 come primo autore al 58° Congresso SItI.',
+        p6_t: 'Ospivax & SALTO — Salute Senza Confini',
+        p6_d: 'Co-gestione dell\'ambulatorio vaccinale per pazienti fragili (Ospedali Regina Margherita e Molinette) e creazione di materiali ed eventi di health literacy per popolazioni migranti presso il Centro Interculturale di Torino.',
+        p7_t: 'Igiene_UniTO & Studio Social Media Addiction',
+        p7_d: 'Referente grafica e video editing per i canali ufficiali della Scuola di Specializzazione (Igiene_UniTO) e co-supervisore dello sviluppo dell\'app di raccolta dati e degli asset grafici per lo studio su Social Media Addiction e salute mentale negli studenti universitari.',
+        exp_eye: '// 03. PERCORSO CLINICO & FORMAZIONE', exp_title: 'Esperienza sul Campo & Background Accademico',
+        live_badge: 'ATTIVO', live_badge2: 'ATTIVO',
+        e1_date: 'Nov 2024 – Presente', e1_role: 'Medico Specializzando in Igiene e Medicina Preventiva',
+        e1_desc: 'Attività clinica, disegno e implementazione di protocolli di ricerca, analisi dati, sorveglianza epidemiologica e strategie di promozione della salute con forte focus su AI e Digital Health.',
+        e2_date: 'Ott 2021 – Presente', e2_role: 'Medico di Continuità Assistenziale',
+        e2_desc: 'Gestione delle urgenze mediche non differibili e assistenza clinica territoriale in autonomia.',
+        e3_role: 'Medico Specializzando in Anestesia e Rianimazione',
+        e3_desc: 'Gestione del paziente critico in terapia intensiva, infection control in area critica e procedure di emergenza-urgenza.',
+        ed1_t: 'Scuola di Specializzazione in Igiene e Medicina Preventiva',
+        ed2_t: 'Laurea Magistrale in Medicina e Chirurgia (MD)',
+        ed2_n: 'Università degli Studi di Torino · Tesi sull\'efficacia delle campagne vaccinali regionali per il controllo dell\'epidemia SARS-CoV-2.',
+        ed3_t: 'Diploma in Chimica Analitica',
+        pub_eye: '// 04. PRODUZIONE SCIENTIFICA', pub_title: 'Pubblicazioni Peer-Reviewed & Congressi',
+        copy_cit: 'Copia citazione', copy_cit2: 'Copia citazione',
+        sk_eye: '// 05. ARSENALE TECNICO & COMPETENZE', sk_title: 'Competenze Cliniche, Digitali & Creative',
+        sk1_t: 'Sanità Pubblica', sk2_t: 'Coding & Data', sk3_t: 'Media & Lingue',
+        footer_save: 'Scarica Biglietto da Visita (.vcf)',
+        qr_sub: 'Inquadra per aprire il profilo o salvare il contatto', qr_copy: 'Copia Link', qr_share: 'Condividi'
+      },
+      en: {
+        nav_about: 'Profile', nav_projects: 'Projects', nav_exp: 'Career', nav_pub: 'Publications', nav_skills: 'Skills', nav_save: '+ vCard',
+        hero_status: 'TURIN, ITALY · UNIVERSITY OF TURIN',
+        cta_save: 'Save Contact (.vcf)', dock_call: 'Call',
+        stat_1: 'Years of Clinical & Primary Care Experience', stat_2: 'Peer-Reviewed Publications (2026)',
+        stat_3: 'LTCF Residents Monitored (HALT-4)', stat_4: 'European AI, LLMs & HAI Surveillance Projects',
+        about_eye: '// 01. PROFILE & VISION', about_title: 'Medicine, AI & Digital Culture',
+        about_p1: '<strong>Medical Resident in Hygiene and Preventive Medicine</strong> at the University of Turin, with a 3-year clinical background in <strong>Anaesthesia and Intensive Care</strong>. Committed to integrating Digital Health and Artificial Intelligence—especially <strong>Large Language Models (LLMs)</strong>—into epidemiological surveillance and clinical prevention.',
+        about_p2: 'I believe digital transformation in healthcare requires not just new tools, but a prepared workforce. I combine clinical expertise, <strong>research protocol design, GDPR compliance</strong>, rapid prototyping, and <strong>gamification</strong> to innovate public health.',
+        proj_eye: '// 02. FEATURED RESEARCH & PROJECTS', proj_title: 'From Epidemiology to LLMs & Serious Games',
+        flt_all: 'All', flt_ai: 'AI & Data Science', flt_media: 'Gamification & Media', flt_pub: 'Public Health',
+        p1_t: 'LLMs for Automated HAI Case Matching (ECDC)',
+        p1_d: 'Evaluation of Large Language Models for automatic matching of ECDC healthcare-associated infection case definitions. Responsible for research protocol drafting, DPIA (GDPR), and atomization of HA-BSI definitions.',
+        p2_t: 'SoapQuest — Hand Hygiene Serious Game',
+        p2_d: 'Working group coordinator for the GISIO Creative Challenge ("Save lives: clean your hands"). Designed and built the SoapQuest serious game (concept, logic, assets), campaign music video, and social media assets.',
+        p3_t: 'Machine Learning for Emergency Dept Flows',
+        p3_d: 'Principal Investigator for protocol design in collaboration with the Computer Science Department (UniTO) to build predictive models for ED overcrowding. Thesis tutor for medical students.',
+        p4_t: 'CRAB Prevention & Control in ICU (Italy–France)',
+        p4_d: 'Cross-border comparison of carbapenem-resistant Acinetobacter baumannii infection control and antimicrobial stewardship strategies between Piedmont and French ICUs, published in the Journal of Hospital Infection (2026).',
+        p5_t: 'HALT-4 Regional Surveillance in LTCFs',
+        p5_d: 'Monitored 2,487 residents across 33 long-term care facilities using the standardized ECDC protocol, co-authored the Piedmont regional report, and presented HALT3 vs HALT4 as first author at the 58th SItI National Congress.',
+        p6_t: 'Ospivax & SALTO — Health Without Borders',
+        p6_d: 'Co-management of the vaccination clinic for vulnerable patients (Regina Margherita & Molinette Hospitals) and health literacy sessions for migrant populations at Turin\'s Intercultural Center.',
+        p7_t: 'Igiene_UniTO & Social Media Addiction Study',
+        p7_d: 'Graphic design and video editing lead for the Residency School\'s official science communication channels, and supervisor for data collection app and graphical assets in a university mental health study.',
+        exp_eye: '// 03. CLINICAL CAREER & EDUCATION', exp_title: 'Field Experience & Academic Background',
+        live_badge: 'CURRENT', live_badge2: 'CURRENT',
+        e1_date: 'Nov 2024 – Present', e1_role: 'Medical Resident in Hygiene and Preventive Medicine',
+        e1_desc: 'Design and implementation of research protocols, data analysis, epidemiological surveillance, and health promotion strategies with a strong focus on AI and Digital Health.',
+        e2_date: 'Oct 2021 – Present', e2_role: 'Primary Care Physician (Continuity of Care)',
+        e2_desc: 'Management of non-deferrable medical urgencies and clinical patient care in a territorial out-of-hours setting.',
+        e3_role: 'Medical Resident in Anaesthesia and Intensive Care',
+        e3_desc: 'Critical patient management in ICU settings, infection prevention and control, and emergency life-support procedures.',
+        ed1_t: 'Post-graduate Fellowship in Hygiene & Preventive Medicine',
+        ed2_t: 'Doctor of Medicine (MD)',
+        ed2_n: 'University of Turin · Thesis: "Study on the effectiveness of vaccination campaigns undertaken in different Italian Regions for the control of the SARS-CoV-2 epidemic".',
+        ed3_t: 'High School Diploma in Analytical Chemistry',
+        pub_eye: '// 04. SCIENTIFIC OUTPUT', pub_title: 'Peer-Reviewed Publications & Congresses',
+        copy_cit: 'Copy citation', copy_cit2: 'Copy citation',
+        sk_eye: '// 05. TECH STACK & SKILLS', sk_title: 'Clinical, Digital & Creative Capabilities',
+        sk1_t: 'Public Health', sk2_t: 'Coding & Data', sk3_t: 'Media & Languages',
+        footer_save: 'Download Digital Business Card (.vcf)',
+        qr_sub: 'Scan to open profile or save contact', qr_copy: 'Copy Link', qr_share: 'Share'
+      }
+    };
+
+    let currentLang = 'it';
+    let pIdx = 0, cIdx = 0, deleting = false;
+    const twEl = document.getElementById('typewriter');
+
+    function tickTypewriter() {
+      const list = phrasesByLang[currentLang];
+      const phrase = list[pIdx % list.length];
+      if (!deleting) {
+        twEl.textContent = phrase.slice(0, ++cIdx);
+        if (cIdx === phrase.length) {
+          deleting = true;
+          return setTimeout(tickTypewriter, 2000);
+        }
+        setTimeout(tickTypewriter, 38);
+      } else {
+        twEl.textContent = phrase.slice(0, --cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % list.length;
+          return setTimeout(tickTypewriter, 350);
+        }
+        setTimeout(tickTypewriter, 20);
+      }
+    }
+    tickTypewriter();
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'it' ? 'en' : 'it';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('#langBtn span').forEach(s => {
+        s.classList.toggle('active', s.dataset.lang === currentLang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[currentLang][key]) {
+          el.innerHTML = i18n[currentLang][key];
+        }
+      });
+      cIdx = 0; deleting = false;
+      showToast(currentLang === 'en' ? 'Switched to English' : 'Lingua impostata su Italiano');
+    });
+
+    /* ========================
+       6. TOAST, COPY & QR MODAL
+       ======================== */
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    const qrModal = document.getElementById('qrModal');
+    document.getElementById('openQrBtn').addEventListener('click', () => qrModal.classList.add('open'));
+    document.getElementById('closeQrBtn').addEventListener('click', () => qrModal.classList.remove('open'));
+    qrModal.addEventListener('click', e => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+
+    document.getElementById('nativeShareBtn').addEventListener('click', async () => {
+      const shareData = {
+        title: 'Lorenzo Ramondetti, MD',
+        text: 'Biglietto da visita digitale & portfolio — Lorenzo Ramondetti, MD',
+        url: 'https://lorenzoramondetti.github.io/'
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (_) {}
+      } else {
+        copyText(shareData.url, 'Link copiato!');
+      }
+    });
+  </script>
+</body>
+</html>
